@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For LOML — Happy New Year 2027 ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #080207;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+      user-select: none;
+    }
+    .font-serif-warm { font-family: 'Cormorant Garamond', serif; }
+
+    .aurora {
+      position: fixed;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 77, 121, 0.24), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(255, 195, 113, 0.16), transparent 45%),
+        radial-gradient(circle at 60% 20%, rgba(160, 32, 96, 0.22), transparent 48%);
+      filter: blur(45px);
+      animation: auroraMove 14s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes auroraMove {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-4%, 3%) scale(1.08); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95) translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 185, 200, 0.24);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glow-rose {
+      text-shadow: 0 0 28px rgba(255, 117, 143, 0.65), 0 0 56px rgba(255, 209, 102, 0.32);
+    }
+
+    .btn-luxe {
+      background: linear-gradient(135deg, #ff5d8f 0%, #ff99ac 50%, #ffd166 100%);
+      background-size: 200% auto;
+      color: #2a0615;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(255, 93, 143, 0.4);
+      transition: transform 0.18s ease, background-position 0.5s ease, opacity 0.3s ease;
+    }
+    .btn-luxe:active { transform: scale(0.95); background-position: right center; }
+
+    .heartbeat { animation: beat 1.8s ease-in-out infinite; }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+    }
+
+    .slap { animation: slapShake 0.35s ease; }
+    @keyframes slapShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.03); }
+      50% { transform: rotate(6deg) scale(0.97); }
+      75% { transform: rotate(-4deg) scale(1.02); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .shake { animation: shakeAnim 0.4s ease; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .hold-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+    .hold-ring { transform: rotate(-90deg); }
+    .hold-btn {
+      position: absolute;
+      inset: 15px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255,93,143,0.24), rgba(255,209,102,0.16));
+      border: 1px solid rgba(255, 185, 200, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .hold-btn.pressing { transform: scale(0.92); box-shadow: 0 0 35px rgba(255, 93, 143, 0.65); }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #ffd166;
+      margin-left: 2px;
+      vertical-align: -2px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .letter-scroll {
+      max-height: 46dvh;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .letter-scroll::-webkit-scrollbar { display: none; }
+
+    .wish-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="aurora"></div>
+
+  <!-- Upload your song as song.mp3 (all lowercase) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Music Toggle -->
+  <button onclick="toggleMusic(event)" class="fixed top-4 right-4 z-50 glass px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-pink-100">
+    <span id="musicIcon">🔇</span><span id="musicText">Music</span>
+  </button>
+
+  <!-- Progress Pill -->
+  <div id="progressPill" class="fixed top-4 left-4 z-50 glass px-3 py-1.5 rounded-full text-[10px] tracking-widest uppercase text-amber-200">
+    1 / 20
+  </div>
+
+  <!-- Wish Toast -->
+  <div id="wishToast" class="wish-toast glass px-4 py-2 rounded-full text-xs text-amber-200 whitespace-nowrap">
+    ✨ Wish launched into 2027, LOML!
+  </div>
+
+  <!-- STAGE 1: Slap / Dodge Intro -->
+  <div id="stage1" class="stage active">
+    <div id="slapCard" class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <div id="slapEmoji" class="text-5xl mb-3 heartbeat">😏</div>
+      <p class="text-[10px] uppercase tracking-[0.34em] text-amber-200/90 font-semibold mb-2">New Year 2027</p>
+      <h1 id="slapTitle" class="font-serif-warm text-5xl font-bold glow-rose leading-tight mb-2">Hey, LOML!</h1>
+      <p id="slapMsg" class="text-sm text-pink-100/80 leading-relaxed mb-7">
+        20 stages of chaos, riddles, and love. Try to catch the button first.
+      </p>
+      <button id="slapBtn" onclick="hitSlap()" class="btn-luxe px-8 py-3.5 rounded-2xl text-sm tracking-wide transition-transform duration-150">
+        Open It ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 2: Fake System Error Troll -->
+  <div id="stage2" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full border-red-400/30">
+      <div class="text-4xl mb-3">⚠️</div>
+      <p class="text-[10px] uppercase tracking-[0.28em] text-red-300 font-semibold mb-2">Error 404: Too Cute Detected</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">System Overheated!</h2>
+      <p class="text-xs text-pink-100/80 leading-relaxed mb-6">
+        Our servers crashed because LOML is literally too precious for this website. Tap below to bribe the developer with a smile.
+      </p>
+      <button onclick="goToStage(3)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">
+        Fine, Here's My Smile 😊
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 3: Vibe Check -->
+  <div id="stage3" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 3 • Vibe Check</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">Are you smiling right now?</h2>
+      <div class="space-y-2.5 mt-6">
+        <button onclick="goToStage(4)" class="btn-luxe w-full py-3.5 rounded-xl text-sm">Yes, a little 😌</button>
+        <button onclick="goToStage(4)" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">No (lie, I know you are 😂)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4: Riddle #1 (All buttons identical — no hints) -->
+  <div id="stage4" class="stage">
+    <div id="riddleBox1" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 4 • Riddle #1</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">Unlock The Gate</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "I have no wings, yet I fly when I see you. I have no lock, yet only you hold the key. What am I?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="wrongAnswer('riddleBox1', 'r1Msg', 'Nahhh not a mosquito 😂 try again!')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">A mosquito 🦟</button>
+        <button onclick="wrongAnswer('riddleBox1', 'r1Msg', 'Close, but nope—think more romantic 😌')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">Your Wi-Fi password 📶</button>
+        <button onclick="goToStage(5)" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">My Heart ❤️</button>
+      </div>
+      <p id="r1Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 5: Riddle #2 (All buttons identical — no hints) -->
+  <div id="stage5" class="stage">
+    <div id="riddleBox2" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-pink-300 mb-1">Stage 5 • Riddle #2</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">Be Very Honest</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "Who acts tough for 5 seconds, wins every argument, and is literally my whole 2027?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="wrongAnswer('riddleBox2', 'r2Msg', 'Bro... a potato? Really? 😭')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">A sleepy potato 🥔</button>
+        <button onclick="goToStage(6)" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">LOML ✨</button>
+        <button onclick="wrongAnswer('riddleBox2', 'r2Msg', 'Close, but not quite 😂')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">An angry cat 🐱</button>
+      </div>
+      <p id="r2Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 6: Love Debate ("You are lying!") -->
+  <div id="stage6" class="stage">
+    <div id="debateCard" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 6 • Quick Debate</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">Who loves who more?</h2>
+      <p id="debateMsg" class="text-xs text-amber-200 mb-6">Pick the legally correct answer.</p>
+      <div class="space-y-2.5">
+        <button onclick="document.getElementById('debateMsg').textContent = 'Objection overruled! I love you way more 😌❤️';"
+          class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">I love you more (LOML)</button>
+        <button id="yesLieBtn" onclick="youAreLying()" class="btn-luxe w-full py-3.5 rounded-xl text-sm">
+          Okay fine, YOU love me more ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 7: Riddle #3 (All buttons identical — no hints) -->
+  <div id="stage7" class="stage">
+    <div id="riddleBox3" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 7 • Riddle #3</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">One More Brain Test</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "The more of it there is, the less you see—unless we're stargazing together. What is it?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="goToStage(8)" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">Darkness 🌌</button>
+        <button onclick="wrongAnswer('riddleBox3', 'r3Msg', 'Not homework—though I ignore that too 😂')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">Homework 📚</button>
+        <button onclick="wrongAnswer('riddleBox3', 'r3Msg', 'Nope! Think of midnight skies ✨')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">Drama 🍿</button>
+      </div>
+      <p id="r3Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 8: Fake Battery Low Troll -->
+  <div id="stage8" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <div class="text-4xl mb-3">🪫</div>
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 8 • Warning</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">Love Battery at 1%!</h2>
+      <p class="text-xs text-pink-100/80 mb-6">Please recharge our 2027 energy on the next screen.</p>
+      <button onclick="goToStage(9)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">Take Me To Charger ⚡</button>
+    </div>
+  </div>
+
+  <!-- STAGE 9: Tap-to-Charge 2027 Heart Mini-Game -->
+  <div id="stage9" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 9 • Mini-Game</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Charge Our 2027!</h2>
+      <p class="text-xs text-pink-100/80 mb-5">Tap the heart 10 times to fill the battery.</p>
+      <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mb-6">
+        <div id="chargeBar" class="h-full bg-gradient-to-r from-pink-500 to-amber-300 transition-all duration-200" style="width: 0%"></div>
+      </div>
+      <button onclick="tapCharge(event)" class="text-6xl transition-transform active:scale-75 heartbeat">💖</button>
+      <p id="chargeCount" class="text-xs text-amber-200 mt-4 font-semibold">0 / 10 taps</p>
+    </div>
+  </div>
+
+  <!-- STAGE 10: Quick Rating -->
+  <div id="stage10" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-pink-300 mb-2">Stage 10 • Halfway There!</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Rate this website so far</h2>
+      <p id="rateMsg" class="text-xs text-amber-200 mb-6">Only 10/10 is accepted.</p>
+      <div class="flex justify-center gap-2 mb-5">
+        <button onclick="document.getElementById('rateMsg').textContent = '1 star? You are grounded 😂'" class="glass px-3 py-2 rounded-lg text-xs">1⭐</button>
+        <button onclick="document.getElementById('rateMsg').textContent = '5 stars? Still too low 😏'" class="glass px-3 py-2 rounded-lg text-xs">5⭐</button>
+        <button onclick="goToStage(11)" class="btn-luxe px-4 py-2 rounded-lg text-xs">10/10 ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 11: "Why It's You" Card 1 -->
+  <div id="stage11" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 11 • Why It's You (1/4)</p>
+      <div class="text-4xl mb-3">✨</div>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-3">You make chaos calm.</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-7">
+        Somehow one message from you fixes my whole mood faster than anything else.
+      </p>
+      <button onclick="goToStage(12)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">Next →</button>
+    </div>
+  </div>
+
+  <!-- STAGE 12: "Why It's You" Card 2 -->
+  <div id="stage12" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 12 • Why It's You (2/4)</p>
+      <div class="text-4xl mb-3">😂</div>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-3">Zero boring days.</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-7">
+        Even when we're doing literally nothing, you still manage to make me laugh.
+      </p>
+      <button onclick="goToStage(13)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">Next →</button>
+    </div>
+  </div>
+
+  <!-- STAGE 13: "Why It's You" Card 3 -->
+  <div id="stage13" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 13 • Why It's You (3/4)</p>
+      <div class="text-4xl mb-3">👀</div>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-3">The attitude (kinda cute).</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-7">
+        You act tough, then melt in 2 seconds. Honestly my favorite plot twist.
+      </p>
+      <button onclick="goToStage(14)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">Next →</button>
+    </div>
+  </div>
+
+  <!-- STAGE 14: "Why It's You" Card 4 -->
+  <div id="stage14" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-2">Stage 14 • Why It's You (4/4)</p>
+      <div class="text-4xl mb-3">❤️</div>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-3">My 2027 favorite.</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-7">
+        Out of everything waiting in this new year, getting to keep loving you is the best part.
+      </p>
+      <button onclick="goToStage(15)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">Claim Your Coupon →</button>
+    </div>
+  </div>
+
+  <!-- STAGE 15: 2027 Free Coupon Picker -->
+  <div id="stage15" class="stage">
+    <div class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-pink-300 mb-1">Stage 15 • Claim Your Gift</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Pick 1 Free 2027 Coupon</h2>
+      <p class="text-xs text-pink-100/75 mb-5">Screenshot your pick—no expiration date 😌</p>
+      <div class="space-y-2.5 mb-5">
+        <button onclick="pickCoupon(this, '🌙 Unlimited Late-Night Calls')"
+          class="coupon w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs text-left transition">
+          🌙 Unlimited Late-Night Calls
+        </button>
+        <button onclick="pickCoupon(this, '🍕 Food Date — Your Choice, My Treat')"
+          class="coupon w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs text-left transition">
+          🍕 Food Date — Your Choice, My Treat
+        </button>
+        <button onclick="pickCoupon(this, '🏆 1 Free Automatic Argument Win')"
+          class="coupon w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs text-left transition">
+          🏆 1 Free Automatic Argument Win
+        </button>
+      </div>
+      <p id="couponNote" class="text-[11px] text-amber-200 h-5 mb-3"></p>
+      <button id="toRiddle4Btn" onclick="goToStage(16)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm opacity-40 pointer-events-none">
+        Continue →
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 16: Final Riddle #4 (All buttons identical — no hints) -->
+  <div id="stage16" class="stage">
+    <div id="riddleBox4" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 16 • Last Riddle</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">Almost At The Finale</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "What starts with 'L', ends with 'L', and is literally the love of my life?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="goToStage(17)" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">LOML ❤️</button>
+        <button onclick="wrongAnswer('riddleBox4', 'r4Msg', 'LOL is funny, but no 😂')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10 transition">LOL</button>
+      </div>
+      <p id="r4Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 17: Deep Breath / Build-Up -->
+  <div id="stage17" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.3em] text-amber-200 mb-2">Stage 17 • Pause</p>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-3">One quiet moment...</h2>
+      <p class="text-sm text-pink-100/80 leading-relaxed mb-7">
+        Take a deep breath. Turn your volume up a little if you haven't.
+      </p>
+      <button onclick="goToStage(18)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">I'm Ready ❤️</button>
+    </div>
+  </div>
+
+  <!-- STAGE 18: Hold-to-Unlock Heart Ring -->
+  <div id="stage18" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-pink-300/90 mb-2">Stage 18 • Final Lock</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Hold My Heart</h2>
+      <p id="holdStatus" class="text-xs text-pink-100/75 mb-7">Press and hold for 2 seconds to unlock my letter...</p>
+      <div class="hold-wrap mb-3">
+        <svg class="hold-ring" width="140" height="140">
+          <circle cx="70" cy="70" r="62" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none" />
+          <circle id="progressCircle" cx="70" cy="70" r="62" stroke="url(#grad)" stroke-width="6" fill="none"
+            stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" />
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff5d8f" />
+              <stop offset="100%" stop-color="#ffd166" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div id="holdBtn" class="hold-btn"
+          onmousedown="startHold()" onmouseup="endHold()" onmouseleave="endHold()"
+          ontouchstart="startHold(event)" ontouchend="endHold(event)" ontouchcancel="endHold(event)">
+          <span class="text-3xl heartbeat">❤️</span>
+          <span class="text-[10px] uppercase tracking-widest text-amber-200 mt-1">Hold</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 19: Extra-Long Typewriter Letter -->
+  <div id="stage19" class="stage">
+    <div class="glass rounded-[30px] p-6 max-w-sm w-full border-amber-200/30">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-1">Stage 19 • From My Heart</p>
+      <h2 class="font-serif-warm text-3xl italic glow-rose mb-3">To My LOML,</h2>
+      <div id="letterBox" class="letter-scroll text-left bg-black/25 border border-white/10 rounded-2xl p-4 mb-4">
+        <p id="letterText" class="text-[13px] leading-7 text-pink-50/95 font-normal"></p>
+      </div>
+      <button id="toFinaleBtn" onclick="goToStage(20)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm opacity-40 pointer-events-none">
+        Light Up Our 2027 🎆
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 20: Grand Finale + Custom Wish Box + Fireworks -->
+  <div id="stage20" class="stage">
+    <div class="glass rounded-[32px] p-7 max-w-sm w-full border-amber-200/40">
+      <div class="text-4xl mb-1">🎆</div>
+      <p class="text-[10px] uppercase tracking-[0.32em] text-amber-200 font-semibold mb-1">Happy New Year</p>
+      <h1 class="font-serif-warm text-6xl font-bold glow-rose leading-none mb-2">2027</h1>
+      <h2 class="font-serif-warm text-2xl italic text-pink-200 mb-3">My Love, LOML ❤️</h2>
+      <p class="text-xs text-pink-100/85 leading-relaxed mb-4">
+        Type your secret 2027 wish below and launch it into the sky with a shooting star.
+      </p>
+      <input id="wishInput" type="text" placeholder="Type your 2027 wish here..."
+        class="w-full px-4 py-2.5 rounded-xl bg-black/30 border border-pink-200/25 text-xs text-white placeholder-pink-200/50 focus:outline-none focus:border-amber-200/60 mb-3" />
+      <div class="flex gap-2 mb-3">
+        <button onclick="makeWish()" class="btn-luxe flex-1 py-3 rounded-xl text-xs">
+          Launch Wish 🌠
+        </button>
+        <button onclick="launchFirework(); launchFirework();" class="glass px-4 py-3 rounded-xl text-xs text-amber-100">
+          Fireworks 🎇
+        </button>
+      </div>
+      <button onclick="resetAll()" class="text-[11px] text-pink-200/70 underline underline-offset-4">
+        Replay all 20 stages
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+    let isPlaying = false;
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.textContent = '🔇';
+        musicText.textContent = 'Muted';
+      } else {
+        bgMusic.play().catch(() => {});
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Playing';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function goToStage(n) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('stage' + n).classList.add('active');
+      document.getElementById('progressPill').textContent = n + ' / 20';
+      if (n === 19) startTypewriter();
+      if (n === 20) {
+        autoFireworks = true;
+        launchFirework();
+        setTimeout(launchFirework, 450);
+      } else {
+        autoFireworks = false;
+      }
+    }
+
+    // Stage 1: Slap & Dodge
+    let slapStep = 0;
+    const slaps = [
+      { e: "🖐️💥", t: "SLAP!", m: "Not that fast, try again 😂", b: "Catch Me" },
+      { e: "🏃‍♂️💨", t: "Too Slow!", m: "My grandma clicks faster 😭", b: "Over Here!" },
+      { e: "❤️", t: "Got Me!", m: "Alright alright, come inside.", b: "Enter 2027 →" }
+    ];
+    function hitSlap() {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicIcon.textContent = '🎵';
+          musicText.textContent = 'Playing';
+        }).catch(() => {});
+      }
+      if (slapStep < 2) {
+        const s = slaps[slapStep];
+        document.getElementById('slapEmoji').textContent = s.e;
+        document.getElementById('slapTitle').textContent = s.t;
+        document.getElementById('slapMsg').textContent = s.m;
+        const btn = document.getElementById('slapBtn');
+        btn.textContent = s.b;
+        btn.style.transform = `translate(${(Math.random() - 0.5) * 120}px, ${(Math.random() - 0.5) * 50}px)`;
+        const card = document.getElementById('slapCard');
+        card.classList.remove('slap'); void card.offsetWidth; card.classList.add('slap');
+        slapStep++;
+      } else {
+        document.getElementById('slapBtn').style.transform = 'translate(0,0)';
+        goToStage(2);
+      }
+    }
+
+    // Wrong riddle shake
+    function wrongAnswer(boxId, msgId, text) {
+      const box = document.getElementById(boxId);
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      document.getElementById(msgId).textContent = text;
+    }
+
+    // Stage 6: "You are lying!" troll
+    let lieCount = 0;
+    function youAreLying() {
+      const msg = document.getElementById('debateMsg');
+      const card = document.getElementById('debateCard');
+      const btn = document.getElementById('yesLieBtn');
+      if (lieCount === 0) {
+        msg.textContent = "You are lying! 😂 You love me way more, stop playing!";
+        btn.textContent = "Okay okay, keep going ❤️";
+        card.classList.remove('slap'); void card.offsetWidth; card.classList.add('slap');
+        lieCount++;
+      } else {
+        lieCount = 0;
+        goToStage(7);
+      }
+    }
+
+    // Stage 9: Tap heart mini-game
+    let taps = 0;
+    function tapCharge(e) {
+      taps++;
+      document.getElementById('chargeBar').style.width = (taps * 10) + '%';
+      document.getElementById('chargeCount').textContent = taps + ' / 10 taps';
+      spawnSparkles(e.clientX || W / 2, e.clientY || H / 2, 10);
+      if (taps >= 10) setTimeout(() => goToStage(10), 300);
+    }
+
+    // Stage 15: Coupon Picker
+    function pickCoupon(btn, label) {
+      document.querySelectorAll('.coupon').forEach(b => {
+        b.className = "coupon w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-left opacity-60 transition";
+      });
+      btn.className = "coupon w-full p-3.5 rounded-2xl bg-pink-400/20 border border-amber-200/50 text-xs text-left text-amber-100 font-semibold transition";
+      document.getElementById('couponNote').textContent = "Saved: " + label;
+      document.getElementById('toRiddle4Btn').classList.remove('opacity-40', 'pointer-events-none');
+      spawnSparkles(W / 2, H / 2, 18);
+    }
+
+    // Stage 18: Hold ring
+    let holdTimer = null, holdProgress = 0;
+    const circumference = 389.56;
+    const circle = document.getElementById('progressCircle');
+    const holdBtn = document.getElementById('holdBtn');
+    const holdStatus = document.getElementById('holdStatus');
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      holdBtn.classList.add('pressing');
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        holdProgress += 2.6;
+        circle.style.strokeDashoffset = circumference - (holdProgress / 100) * circumference;
+        if (holdProgress >= 100) {
+          clearInterval(holdTimer);
+          holdBtn.classList.remove('pressing');
+          holdStatus.textContent = "Unlocked with love ❤️";
+          spawnSparkles(W / 2, H / 2, 36);
+          setTimeout(() => goToStage(19), 420);
+        }
+      }, 42);
+    }
+
+    function endHold(e) {
+      if (e) e.preventDefault();
+      if (holdProgress >= 100) return;
+      holdBtn.classList.remove('pressing');
+      clearInterval(holdTimer);
+      holdProgress = 0;
+      circle.style.strokeDashoffset = circumference;
+    }
+
+    // Stage 19: Extra-Long Typewriter Letter
+    const fullLetter = `My love, LOML,\n\nI just wanted to stop everything for a minute and write something truly real for you.\n\nLooking back at everything before 2027, the best part of every single memory has been you. You brought warmth into my quietest days, turned random conversations into the highlights of my week, and somehow made loving you feel like the easiest and most natural thing I have ever done.\n\nBehind every laugh and every late night, there is someone who genuinely cherishes your smile, respects your heart, and wants nothing more than to see you happy.\n\nAs 2027 begins, I pray this year is gentle on your heart, loud with laughter, and full of every dream you quietly carry inside. Whatever happens this year—good days, chaotic days, or tired days—you never have to face them alone.\n\nThank you for being mine.\nHappy New Year 2027, LOML. Always & forever yours. ❤️`;
+
+    let typeIdx = 0, typeStarted = false;
+    function startTypewriter() {
+      if (typeStarted) return;
+      typeStarted = true;
+      const el = document.getElementById('letterText');
+      const box = document.getElementById('letterBox');
+      el.innerHTML = '';
+
+      function typeChar() {
+        if (typeIdx < fullLetter.length) {
+          const ch = fullLetter[typeIdx] === '\n' ? '<br/>' : fullLetter[typeIdx];
+          el.innerHTML = el.innerHTML.replace('<span class="cursor-blink"></span>', '') + ch + '<span class="cursor-blink"></span>';
+          box.scrollTop = box.scrollHeight;
+          typeIdx++;
+          setTimeout(typeChar, fullLetter[typeIdx - 1] === '\n' ? 150 : 20);
+        } else {
+          document.getElementById('toFinaleBtn').classList.remove('opacity-40', 'pointer-events-none');
+        }
+      }
+      typeChar();
+    }
+
+    function resetAll() {
+      slapStep = 0;
+      taps = 0;
+      lieCount = 0;
+      holdProgress = 0;
+      document.getElementById('slapEmoji').textContent = "😏";
+      document.getElementById('slapTitle').textContent = "Hey, LOML!";
+      document.getElementById('slapMsg').textContent = "20 stages of chaos, riddles, and love. Try to catch the button first.";
+      document.getElementById('slapBtn').textContent = "Open It ❤️";
+      document.getElementById('chargeBar').style.width = '0%';
+      document.getElementById('chargeCount').textContent = '0 / 10 taps';
+      circle.style.strokeDashoffset = circumference;
+      holdStatus.textContent = "Press and hold for 2 seconds to unlock my letter...";
+      goToStage(1);
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+        spawnSparkles(e.clientX, e.clientY, 12);
+      }
+    });
+
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], particles = [], meteors = [], autoFireworks = false;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.02 + 0.008
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnSparkles(x, y, count) {
+      const palette = ['#ff5d8f', '#ffb3c1', '#ffd166', '#fff0f3', '#ff85a1'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.8 + 1.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.018 + 0.01,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: Math.random() * 3 + 1.2
+        });
+      }
+    }
+
+    function launchFirework() {
+      spawnSparkles(
+        Math.random() * W * 0.65 + W * 0.18,
+        Math.random() * H * 0.38 + H * 0.14,
+        48
+      );
+    }
+
+    function makeWish() {
+      const inp = document.getElementById('wishInput');
+      const text = inp.value.trim();
+      const toast = document.getElementById('wishToast');
+      toast.textContent = text ? `✨ "${text}" launched into 2027!` : '✨ Wish launched into 2027, LOML!';
+      inp.value = '';
+      meteors.push({ x: W * 0.85, y: H * 0.08, vx: -9, vy: 5.2, life: 1 });
+      launchFirework();
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    setInterval(() => { if (autoFireworks) launchFirework(); }, 1050);
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(st => {
+        st.a += st.s;
+        ctx.fillStyle = `rgba(255, 228, 232, ${0.22 + Math.sin(st.a) * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      meteors = meteors.filter(m => m.life > 0);
+      meteors.forEach(m => {
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.018;
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+        grad.addColorStop(0, `rgba(255, 224, 150, ${m.life})`);
+        grad.addColorStop(1, 'rgba(255, 93, 143, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+        ctx.stroke();
+      });
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.048;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
